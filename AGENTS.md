@@ -4,7 +4,7 @@ FareFlow is a mobile-first, local-first travel expense PWA. Expense capture must
 
 ## Project Map
 
-- `src/components/fareflow/`: product surfaces and the main dashboard.
+- `src/components/fareflow/`: product surfaces, quick-capture UI, and the main dashboard.
 - `src/hooks/`: React Query hooks for trips, expenses, auth, network state, and sync.
 - `src/lib/domain/`: schema, money, analytics, and date rules.
 - `src/lib/expenses/`: quick-capture parsing and expense-specific logic.
@@ -44,6 +44,7 @@ Narrow checks are `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, and 
 ## Hotspots
 
 - `src/components/fareflow/fareflow-app.tsx` is the main UI hotspot. Keep changes scoped, then run `pnpm exec vitest run tests/trip-selection.test.tsx` and `pnpm test:e2e`.
+- `src/components/fareflow/quick-capture-panel.tsx` owns the reusable desktop/mobile quick-capture surface. Keep parser behavior in `src/lib/expenses/quick-capture.ts`, then run `pnpm exec vitest run tests/quick-capture.test.ts tests/trip-selection.test.tsx` and `pnpm test:e2e`.
 - `src/lib/expenses/quick-capture.ts` is parser-sensitive. Add table-driven cases, then run `pnpm exec vitest run tests/quick-capture.test.ts tests/trip-dates.test.ts`.
 - `src/lib/i18n.ts` is the visible-copy source of truth. Maintain both `zh` and `en`.
 - `pnpm-lock.yaml` is generated. Do not edit it manually; verify changes with `pnpm install --frozen-lockfile` and `pnpm audit --prod`.

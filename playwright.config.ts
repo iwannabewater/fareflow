@@ -1,6 +1,20 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const ciBrowserChannel = process.env.CI ? ("chrome" as const) : undefined;
+const localNoProxyHosts = ["127.0.0.1", "localhost", "::1"];
+const existingNoProxy = process.env.NO_PROXY ?? process.env.no_proxy ?? "";
+const mergedNoProxy = Array.from(
+  new Set(
+    existingNoProxy
+      .split(",")
+      .map((host) => host.trim())
+      .filter(Boolean)
+      .concat(localNoProxyHosts),
+  ),
+).join(",");
+
+process.env.NO_PROXY = mergedNoProxy;
+process.env.no_proxy = mergedNoProxy;
 
 export default defineConfig({
   testDir: "./e2e",
